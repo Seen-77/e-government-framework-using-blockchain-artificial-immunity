@@ -1,135 +1,116 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<%
+    // Security Check: Redirect to login if user is not logged in.
+    if (session.getAttribute("uname") == null) {
+        response.sendRedirect("U_Login.jsp");
+        return; // Stop processing the rest of the page
+    }
+%>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>User Posts..</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-times.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {
-	font-size: 35px;
-	font-weight: bold;
-}
-.style6 {font-size: 35px}
-.style31 {font-size: 30px}
-.style33 {color: #1e5381; font-size: 30px; }
-.style34 {
-	color: #FF6600;
-	font-size: 30px;
-}
-.style12 {color: #009900}
-.style22 {font-size: 16px; color: #FFFFFF; }
-.style63 {color: #9900FF;
-	font-weight: bold;
-	font-size: 12px;
-}
-.style5 {color: #66CCFF;
-	font-size: 21px;
-	font-weight: bold;
-}
-.style55 {font-size: 14px}
-.style57 {font-size: 15px}
-.style62 {color: #FF00FF}
-.style65 {color: #FF3300}
-.style17 {color: #0000FF}
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User | Upload Dataset</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #003973;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 70px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .page-header {
+            background-color: #ffffff;
+            padding: 2rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1 class="style6"><a href="#">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity
-</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-		  <li><a href="#"></a></li>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li class="active"><a href="UserLogin.jsp"><span>User </span></a></li>
-          <li><a href="ServerLogin.jsp"><span>Admin</span></a></li>
-		  <li><a href="#"></a></li>
-	    </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="360" alt="" /></a> <a href="#"><img src="images/slide2.jpg" width="960" height="360" alt="" /></a> <a href="#"><img src="images/slide3.jpg" width="960" height="360" alt="" /></a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <p class="infopost">&nbsp;</p>
-          <div class="clr"></div>
-       
-          <div>
-            <div> 
-       <h2 class="star" align="left"><span><span class="style6">Upload  Datasets !!! </span><span class="style6"></span> </span></h2>
-          <p class="star" align="center">&nbsp;</p>
-		  
-		  <form name="vinform" action="U_Upload_Datasets1.jsp" method="post" id ="firstForm"> 
 
-            <table width="424">
-              <tr>
-                <td width="280" height="50" bgcolor="#FFFFFF">
-				<input type="file" name="fname" required></td>
-                <td width="208"><label>
-                <input type="submit" name="Submit" value="Upload" />
-                </label></td>
-              </tr>
-            </table>
-        </form>
-            <p><a href="U_Main.jsp">Back</a></div>
-          </div>
-          <div class="clr"></div>
-          <div align="right"><a href="U_Main.jsp" class="style63"></a></div>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="U_Main.jsp">E-Gov User Portal</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="U_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="U_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="article">
-          <h2 class="style31">&nbsp;</h2>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">Upload New Dataset</h2>
+                <a href="U_Main.jsp" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to User Dashboard</a>
+            </div>
         </div>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
-        </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span>Sidebar</span> Menu</h2>
-          <div class="clr"></div>
-          <ul class="sb_menu">
-            <li>
-              <p><a href="U_MyPosts.jsp">Home</a></p>
-              <p><a href="index.html">Log Out </a></p>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="clr"></div>
     </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"></div>
-    </div>
-  </div>
-</div>
-<div align=center></div>
+
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body p-4 p-md-5">
+                        <h3 class="card-title mb-4">Select a Dataset File</h3>
+                        
+                        <form action="U_Upload_Datasets1.jsp" method="post" enctype="multipart/form-data">
+                            <div class="mb-3">
+                                <label for="datasetFile" class="form-label">Please select a dataset file (e.g., .csv, .txt) to upload for processing.</label>
+                                <input class="form-control form-control-lg" type="file" id="datasetFile" name="fname" accept=".csv,.txt,.data" required>
+                            </div>
+                            <div class="d-grid mt-4">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="bi bi-cloud-upload-fill"></i> Upload and Process
+                                </button>
+                            </div>
+                        </form>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

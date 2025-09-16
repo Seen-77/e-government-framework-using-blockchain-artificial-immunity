@@ -1,95 +1,90 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>A_View_All_Cyber_Threat_Results</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-aller.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {font-size: 36px}
-.style2 {
-	font-weight: bold;
-	font-style: italic;
-	color: #000000;
-}
-.style3 {color: #FFFF00}
-.style4 {font-weight: bold}
-.style5 {font-weight: bold}
-.style6 {font-weight: bold}
-.style7 {
-	color: #FF0000;
-	font-weight: bold;
-}
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | Cyber Threat Results</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #003973;
+            --primary-color: #0d6efd;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 70px;
+            
+            /* --- FIX: ADDED STICKY FOOTER SETUP --- */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            /* This tells the main content to grow and fill empty space */
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .page-header {
+            background-color: #ffffff;
+            padding: 2rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1><a href="index.html" class="style1">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li class="active"><a href="A_Login.jsp"><span>Admin</span></a></li>
-          <li><a href="U_Login.jsp"><span>User</span></a></li>
-          <li></li>
-        </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide2.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide3.jpg" width="960" height="320" alt="" /> </a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <h2 align="center" class="style7">View Cyber Threat Results</h2>
-          <iframe width="750" height="400" src="Results1.jsp"></iframe>
-          <p>&nbsp;</p>
-          <p>&nbsp;</p>
-          <p><a href="A_Main.jsp">Back</a></p>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="A_Main.jsp">E-Gov Admin Panel</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="A_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="A_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">Cyber Threat Analysis Results</h2>
+                <a href="A_Main.jsp" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+            </div>
         </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span>Sidebar</span> Menu</h2>
-          <ul class="sb_menu style2">
-            <li><a href="A_Main.jsp">Admin Home</a></li>
-            <li><a href="A_Login.jsp">LogOut</a></li>
-          </ul>
+    </div>
+
+    <main class="container">
+        <%-- The content from Results1.jsp will be included here --%>
+        <%@ include file="Results1.jsp" %>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
         </div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-     
-    </div>
-  </div>
-</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

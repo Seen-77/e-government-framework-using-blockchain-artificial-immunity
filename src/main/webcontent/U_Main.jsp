@@ -1,96 +1,166 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<%
+    // Security Check: Redirect to login if user is not logged in.
+    if (session.getAttribute("uname") == null) {
+        response.sendRedirect("U_Login.jsp");
+        return; // Stop processing the rest of the page
+    }
+    String username = (String) session.getAttribute("uname");
+%>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>User Main Page</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-aller.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {font-size: 36px}
-.style2 {
-	font-weight: bold;
-	font-style: italic;
-	color: #000000;
-}
-.style3 {color: #FF00FF}
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #003973;
+            --primary-color: #0d6efd;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 70px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .page-header {
+            background-color: #ffffff;
+            padding: 2.5rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .dashboard-card {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .dashboard-card .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            height: 100%;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-8px);
+        }
+        .dashboard-card .card-body {
+            text-align: center;
+            padding: 2rem;
+        }
+        .dashboard-card .card-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: auto;
+        }
+    </style>
 </head>
-<%@ include file="connect.jsp" %>
-<%@ page import="java.util.Date,java.util.Calendar" %>
-<%@ page import="java.sql.*"%>
-<%@page import ="java.util.*,java.text.SimpleDateFormat,java.util.Date,java.io.FileInputStream,java.io.FileOutputStream,java.io.PrintStream"%>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1><a href="index.html" class="style1">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity.</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li><a href="A_Login.jsp"><span>Admin</span></a></li>
-          <li class="active"><a href="U_Login.jsp"><span>User</span></a></li>
-          <li></li>
-        </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide2.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide3.jpg" width="960" height="320" alt="" /> </a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <h2><span class="style3">Wel-Come User <%=(String)application.getAttribute("uname")%></span></h2>
-          <p>&nbsp;</p>
-          <p><img src="images/Admin.jpg" width="652" height="210" /></p>
+    <%@ include file="connect.jsp" %>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="U_Main.jsp">E-Gov User Portal</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="U_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="U_Profile.jsp">My Profile</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="U_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <h2 class="display-5">Welcome, <%= username %>!</h2>
+            <p class="lead text-muted">Manage your account and activities from this dashboard.</p>
         </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span class="style3">User Menu</span></h2>
-          <ul class="sb_menu style2">
-            <li><a href="U_Profile.jsp">My Profile</a></li>
-            
-			 <li><a href="U_Upload_Datasets.jsp">Upload Datasets</a></li>
-			 
-			  <li><a href="U_Find_Cyber_Threat_Type_Results_By_Hashcode.jsp">Find Cyber Threat Type Results By Hashcode</a></li>
-			  
-			 <li><a href="U_Find_Threat_Type.jsp">Find Threat Type</a></li>
-			<li><a href="U_Login.jsp">LogOut</a></li>
-          </ul>
+    </div>
+
+    <main class="container">
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+                <a href="U_Profile.jsp" class="dashboard-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon"><i class="bi bi-person-circle"></i></div>
+                            <h5 class="card-title">My Profile</h5>
+                            <p class="card-text">View and manage your personal information and account details.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="U_Upload_Datasets.jsp" class="dashboard-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon"><i class="bi bi-cloud-upload-fill"></i></div>
+                            <h5 class="card-title">Upload Datasets</h5>
+                            <p class="card-text">Upload new datasets for processing and analysis by the system.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="U_Find_Cyber_Threat_Type_Results_By_Hashcode.jsp" class="dashboard-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon"><i class="bi bi-search"></i></div>
+                            <h5 class="card-title">Find by Threat Type</h5>
+                            <p class="card-text">Search for cyber threat results by selecting a specific threat type.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            <div class="col-md-6 col-lg-4">
+                <a href="U_Find_Threat_Type.jsp" class="dashboard-card">
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="card-icon"><i class="bi bi-braces-asterisk"></i></div>
+                            <h5 class="card-title">Find by Details</h5>
+                            <p class="card-text">Find a specific threat type by entering detailed request information.</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
         </div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"><a href='http://all-free-download.com/free-website-templates/'></a></div>
-    </div>
-  </div>
-</div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

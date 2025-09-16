@@ -1,145 +1,118 @@
-
-<title>Authentication Page</title>
+<%@ page import="java.sql.PreparedStatement" %>
+<%@ page import="java.sql.ResultSet" %>
+<%@ page import="java.sql.Statement" %>
 <%@ include file="connect.jsp" %>
-<%@ page import="java.util.Date,java.util.Calendar" %>
-<%@ page import="java.sql.*"%>
-<%@page import ="java.util.*,java.text.SimpleDateFormat,java.util.Date,java.io.FileInputStream,java.io.FileOutputStream,java.io.PrintStream"%>
-<style type="text/css">
-<!--
-.style2 {font-size: 18px}
-.style3 {
-	font-size: 18px;
-	font-weight: bold;
-	color: #FF0000;
-}
-.style4 {font-size: 18px; font-weight: bold; }
-.style6 {color: #FF0000}
-.style7 {color: #006600}
--->
-</style>
-<%
-   
-   
-						SimpleDateFormat sdfDate = new SimpleDateFormat("dd/MM/yyy");
-						SimpleDateFormat sdfTime = new SimpleDateFormat("HH:mm:ss");
-			
-						 Date now = new Date();
-			
-						 String strDate = sdfDate.format(now);
-						 String strTime = sdfTime.format(now);
-						 String date = strDate + "   " + strTime;  
-   
-   
-    try
-	{
-	
-			String value=request.getParameter("value"); 
-			
-			if(value.equalsIgnoreCase("userlogin"))
-			{
-					String username=request.getParameter("username"); 
-         			String password=request.getParameter("password");
-					String sql = "SELECT * FROM user where username='"+username+"' and password='"+password+"'";
-					Statement stmt = connection.createStatement();
-					ResultSet rs = stmt.executeQuery(sql);
-					if (rs.next()==true) 
-					{
-		
-								String sql1="SELECT * FROM user where username='"+username+"' and status='Authorized' ";
-								Statement stmt1 = connection.createStatement();
-								ResultSet rs1 =stmt1.executeQuery(sql1);
-								if(rs1.next()==true)
-								{
-									
-									application.setAttribute("uname", username);
-									
-									response.sendRedirect("U_Main.jsp");
-									
-								}
-								else
-								{
-										%>
-								
-									
-									<br/>
-									<p align="center" class="style3">You are not Authorized by the Admin, Please wait!! </p>
-									<p align="center" class="style3"><br/>
-								      <a href="U_Login.jsp" class="style4">Back</a></p>
-									<p>
-									  <%
-								 }
-					
-					}
-					else
-					{
-						response.sendRedirect("U_Wrong_Login.jsp");
-					}
-			
-			
-			}
-			else if(value.equalsIgnoreCase("adminlogin"))
-			{
-					String username=request.getParameter("adminid"); 
-         			String password=request.getParameter("pass");
-					String sql = "SELECT * FROM admin where username='"+username+"' and password='"+password+"' ";
-					Statement stmt = connection.createStatement();
-					ResultSet rs = stmt.executeQuery(sql);
-					if (rs.next()==true) 
-					{
-		
-									application.setAttribute("admin", username);
-									response.sendRedirect("A_Main.jsp");
-					
-					}
-					else
-					{
-						response.sendRedirect("A_Wrong_Login.jsp");
-					}
-			
-			
-			}
-			
-			
-			else if(value.equalsIgnoreCase("userstatus"))
-			{
-					
-					int id=Integer.parseInt(request.getParameter("id"));
-
-					String sql1="update user set status='Authorized' where id='"+id+"'";
-					Statement stmt1 = connection.createStatement();
-					int k =stmt1.executeUpdate(sql1);
-					if(k>0)
-					{
-					
-						
-						response.sendRedirect("A_AuthorizeUsers.jsp");
-					}
-					else
-					{
-							%>
-						  
-						</p>
-						<p align="center" class="style3">Permision Not Granted..Please Try Again..<br/>
-						  <br/>
-						</p>
-						<p align="center" class="style3"><a href="A_AuthorizeUsers.jsp" class="style2">Back</a>
-						</p>
-						<%
-					 }
-					
-			
-			}
-			
-			else
-			{}
-						
-						
-	}
-	catch(Exception e)
-	{
-		out.print(e);
-	}
-	
+<%!
+    // Helper method to render a simple, clean error page
+    private void showError(JspWriter out, String message, String backUrl) throws java.io.IOException {
+        out.println("<html><head><title>Error</title>");
+        out.println("<style>body{font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; background-color: #f4f4f4;} .card{padding: 40px; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); background-color: white; text-align: center;} h2{color: #dc3545;} a{color: #0d6efd; text-decoration: none; font-weight: bold;}</style>");
+        out.println("</head><body><div class='card'><h2>Error</h2><p>" + message + "</p><br/><a href='" + backUrl + "'>Go Back</a></div></body></html>");
+    }
 %>
-								    </p>
-									
+<%
+    // This is a processing page, so no HTML should be outputted unless there's an error.
+    
+    String value = request.getParameter("value");
+    if (value == null) {
+        showError(out, "An unexpected error occurred (No action specified).", "index.jsp");
+        return;
+    }
+
+    try {
+        // =================================================================
+        //  Handles ADMIN LOGIN
+        // =================================================================
+        if (value.equalsIgnoreCase("adminlogin")) {
+            String username = request.getParameter("adminid");
+            String password = request.getParameter("pass");
+
+            // SECURE: Use PreparedStatement to prevent SQL Injection.
+            String sql = "SELECT * FROM admin WHERE username = ? AND password = ?";
+            
+            // IMPORTANT: In a real-world application, you would not compare plain text passwords.
+            // You should hash the password provided by the user and compare it to the hashed password in the database.
+            // Example: if (BCrypt.checkpw(password, hashedPasswordFromDB)) { ... }
+
+            PreparedStatement pstmt = connection.prepareStatement(sql);
+            pstmt.setString(1, username);
+            pstmt.setString(2, password);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                // CORRECT: Use session scope for the logged-in admin.
+                session.setAttribute("admin", username);
+                response.sendRedirect("A_Main.jsp");
+            } else {
+                response.sendRedirect("A_Wrong_Login.jsp");
+            }
+        }
+        
+        // =================================================================
+        //  Handles USER LOGIN
+        // =================================================================
+        else if (value.equalsIgnoreCase("userlogin")) {
+            String username = request.getParameter("username");
+            String password = request.getParameter("password");
+
+            // SECURE: Use PreparedStatement to prevent SQL Injection.
+            String sql = "SELECT * FROM user WHERE username = ? AND password = ?";
+            
+            // IMPORTANT: Apply password hashing here as well.
+
+            PreparedStatement pstmt = connection.prepareStatement(sql);
+            pstmt.setString(1, username);
+            pstmt.setString(2, password);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                String status = rs.getString("status");
+                if ("Authorized".equalsIgnoreCase(status)) {
+                    // CORRECT: Use session scope for the logged-in user.
+                    session.setAttribute("uname", username);
+                    response.sendRedirect("U_Main.jsp");
+                } else {
+                    showError(out, "You are not yet authorized by the Admin. Please wait.", "U_Login.jsp");
+                }
+            } else {
+                response.sendRedirect("U_Wrong_Login.jsp");
+            }
+        }
+
+        // =================================================================
+        //  Handles USER STATUS aUTHORIZATION
+        // =================================================================
+        else if (value.equalsIgnoreCase("userstatus")) {
+            int id = Integer.parseInt(request.getParameter("id"));
+
+            // SECURE: Use PreparedStatement to prevent SQL Injection.
+            String sql = "UPDATE user SET status='Authorized' WHERE id = ?";
+
+            PreparedStatement pstmt = connection.prepareStatement(sql);
+            pstmt.setInt(1, id);
+            
+            int rowsAffected = pstmt.executeUpdate();
+
+            if (rowsAffected > 0) {
+                response.sendRedirect("A_AuthorizeUsers.jsp");
+            } else {
+                showError(out, "Permission not granted or user not found. Please try again.", "A_AuthorizeUsers.jsp");
+            }
+        }
+
+    } catch (Exception e) {
+        // Log the error for the developer to see. Never show raw errors to the user.
+        // For example: application.log("An error occurred in Authentication.jsp", e);
+        
+        // Show a friendly, generic error message to the user.
+        showError(out, "A database error occurred. Please contact the administrator.", "index.jsp");
+    } finally {
+        if (connection != null) {
+            try {
+                connection.close();
+            } catch (SQLException ex) {
+                // Log this error as well
+            }
+        }
+    }
+%>

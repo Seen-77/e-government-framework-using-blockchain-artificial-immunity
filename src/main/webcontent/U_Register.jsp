@@ -3,148 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Register Page</title>
-    <link href="css/style.css" rel="stylesheet" type="text/css">
-    <script src="js/jquery-1.4.2.min.js"></script>
-    <script>
-        function validateForm() {
-            var username = document.s.userid.value.trim();
-            var password = document.s.pass.value;
-            var email = document.s.email.value.trim();
-            var mobile = document.s.mobile.value.trim();
-            var dob = document.s.dob.value;
-            var address = document.s.address.value.trim();
-            var gender = document.s.gender.value;
-            var pincode = document.s.pincode.value.trim();
-            var pic = document.s.pic.value;
+    <title>User Registration</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
-            // Username validation
-            if (username === "") {
-                alert("Please enter a username");
-                return false;
-            }
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 
-            // Password validation
-            var passwordPattern = /^(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}$/;
-            if (!password.match(passwordPattern)) {
-                alert("Password must be at least 8 characters long and include uppercase, lowercase, number, and special character");
-                return false;
-            }
-
-            // Email validation
-            var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!email.match(emailPattern)) {
-                alert("Please enter a valid email address");
-                return false;
-            }
-
-            // Mobile validation
-            var mobilePattern = /^[0-9]{10}$/;
-            if (!mobile.match(mobilePattern)) {
-                alert("Please enter a valid 10-digit mobile number");
-                return false;
-            }
-
-            // Gender selection
-            if (gender === "--Select--") {
-                alert("Please select your gender");
-                return false;
-            }
-
-            // Pincode validation (exactly 6 digits)
-            var pincodePattern = /^[0-9]{6}$/;
-            if (!pincode.match(pincodePattern)) {
-                alert("Please enter a valid 6-digit pincode");
-                return false;
-            }
-
-            // Profile picture validation
-            if (pic === "") {
-                alert("Please upload a profile picture");
-                return false;
-            }
-
-            return true;
-        }
-    </script>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f4;
-            text-align: center;
-        }
-        .container {
-            width: 40%;
-            margin: auto;
-            background: white;
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 8px;
-            margin: 5px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 14px;
-        }
-        input[type="submit"] {
-            background-color: #0099FF;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            padding: 10px;
-        }
-        input[type="submit"]:hover {
-            background-color: #0077CC;
-        }
-        label {
-            display: block;
-            text-align: left;
-            font-weight: bold;
-            margin-top: 10px;
-        }
+        :root { --dark-blue: #003973; }
+        body { font-family: 'Roboto', sans-serif; display: flex; flex-direction: column; min-height: 100vh; padding-top: 70px; }
+        main { flex-grow: 1; }
+        h1, h2, h3, .navbar-brand { font-family: 'Poppins', sans-serif; }
+        .navbar { background: linear-gradient(90deg, var(--dark-blue), #005f9e); }
+        .register-container { flex-grow: 1; display: flex; align-items: center; justify-content: center; background: #eef2f3; padding: 3rem 0; }
+        .register-card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 100%; max-width: 600px; }
+        .footer { background-color: #222529; color: #ccc; padding: 2rem 0; margin-top: auto; }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h2>User Register</h2>
-        <form name="s" action="U_RegIns.jsp" method="post" enctype="multipart/form-data" onsubmit="return validateForm()">
-            <label>User Name *</label>
-            <input type="text" name="userid" placeholder="Enter your username" required>
 
-            <label>Password *</label>
-            <input type="password" name="pass" placeholder="Enter your password" required>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">E-Gov Framework</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="A_Login.jsp">Admin</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="U_Login.jsp">User</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
 
-            <label>Email *</label>
-            <input type="email" name="email" placeholder="Enter your email" required>
+    <main class="register-container">
+        <div class="card register-card p-4">
+            <div class="card-body">
+                <h2 class="card-title text-center mb-4">Create a New Account</h2>
+                
+                <form name="s" action="U_RegIns.jsp" method="post" enctype="multipart/form-data">
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="userid" name="userid" placeholder="User Name" required>
+                        <label for="userid"><i class="bi bi-person-fill"></i> User Name</label>
+                    </div>
 
-            <label>Mobile Number *</label>
-            <input type="text" name="mobile" placeholder="Enter 10-digit mobile number" required>
+                    <div class="form-floating mb-3">
+                        <input type="password" class="form-control" id="pass" name="pass" placeholder="Password" required pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z])(?=.*[@#$%^&+=!]).{8,}" title="Must contain at least one number and one uppercase and lowercase letter, one special character, and at least 8 or more characters">
+                        <label for="pass"><i class="bi bi-shield-lock-fill"></i> Password</label>
+                    </div>
 
-            <label>Date of Birth *</label>
-            <input type="date" name="dob" required>
+                    <div class="form-floating mb-3">
+                        <input type="email" class="form-control" id="email" name="email" placeholder="Email Address" required>
+                        <label for="email"><i class="bi bi-envelope-fill"></i> Email Address</label>
+                    </div>
+                    
+                    <div class="row g-2">
+                        <div class="col-md">
+                            <div class="form-floating mb-3">
+                                <input type="tel" class="form-control" id="mobile" name="mobile" placeholder="Mobile Number" required pattern="[0-9]{10}" title="Please enter a 10-digit mobile number">
+                                <label for="mobile"><i class="bi bi-phone-fill"></i> Mobile Number</label>
+                            </div>
+                        </div>
+ 						 <div class="col-md">
+                             <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="dob" name="dob" placeholder="Date of Birth" required>
+                                <label for="dob"><i class="bi bi-calendar-event-fill"></i> Date of Birth</label>
+                                <div class="form-text">Tip: Click the month or year to change them quickly.</div>
+                            </div>
+                        </div>
+                    </div>
 
-            <label>Gender *</label>
-            <select name="gender">
-                <option>--Select--</option>
-                <option>MALE</option>
-                <option>FEMALE</option>
-            </select>
+                    <div class="form-floating mb-3">
+                        <textarea class="form-control" placeholder="Address" id="address" name="address" style="height: 100px" required></textarea>
+                        <label for="address"><i class="bi bi-geo-alt-fill"></i> Address</label>
+                    </div>
 
-            <label>Address *</label>
-            <textarea name="address" rows="2" placeholder="Enter your address" required></textarea>
+                    <div class="row g-2">
+                         <div class="col-md">
+                            <div class="form-floating mb-3">
+                                <select class="form-select" id="gender" name="gender" required>
+                                    <option selected disabled value="">-- Select --</option>
+                                    <option>MALE</option>
+                                    <option>FEMALE</option>
+                                </select>
+                                <label for="gender"><i class="bi bi-gender-ambiguous"></i> Gender</label>
+                            </div>
+                        </div>
+                        <div class="col-md">
+                            <div class="form-floating mb-3">
+                                <input type="text" class="form-control" id="loc" name="loc" placeholder="Location / City" required>
+                                <label for="loc"><i class="bi bi-pin-map-fill"></i> Location / City</label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="pic" class="form-label"><i class="bi bi-image-fill"></i> Profile Picture</label>
+                        <input class="form-control" type="file" id="pic" name="pic" required>
+                    </div>
 
-            <label>Pincode *</label>
-            <input type="text" name="pincode" placeholder="Enter pincode" required>
+                    <div class="d-grid mt-4">
+                        <button class="btn btn-primary btn-lg" type="submit">Register</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
 
-            <label>Profile Picture *</label>
-            <input type="file" name="pic" required>
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
+        </div>
+    </footer>
 
-            <input type="submit" value="REGISTER">
-        </form>
-    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script>
+        // Initialize the modern date picker
+        flatpickr("#dob", {
+            dateFormat: "Y-m-d", // The format sent to the server
+            maxDate: "today",    // Users cannot select a future date for DOB
+            altInput: true,      // Shows a more human-friendly date format to the user
+            altFormat: "F j, Y",
+        });
+    </script>
+
 </body>
 </html>

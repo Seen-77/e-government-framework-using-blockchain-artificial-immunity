@@ -1,182 +1,185 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<%
+    // Security Check: Redirect to login if user is not logged in.
+    if (session.getAttribute("uname") == null) {
+        response.sendRedirect("U_Login.jsp");
+        return; // Stop processing the rest of the page
+    }
+    // CORRECT: Get the username from the private session scope.
+    String username = (String) session.getAttribute("uname");
+%>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>User My Profile</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-aller.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {font-size: 36px}
-.style2 {
-	font-weight: bold;
-	font-style: italic;
-	color: #000000;
-}
-.style3 {
-	color: #FF00FF;
-	font-weight: bold;
-}
-.style4 {
-	font-weight: bold;
-	color: #000000;
-}
-.style5 {color: #000000}
-.style6 {color: #FF00FF; }
-.style7 {color: #FFFF00}
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #003973;
+            --primary-color: #0d6efd;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 70px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .page-header {
+            background-color: #ffffff;
+            padding: 2rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .profile-card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 5px solid #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .details-list .list-group-item {
+            border: none;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+        }
+        .details-list .list-group-item strong {
+            flex-basis: 150px;
+        }
+        .details-list .bi {
+            margin-right: 1rem;
+            color: var(--primary-color);
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1><a href="index.html" class="style1">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity.</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li><a href="A_Login.jsp"><span>Admin</span></a></li>
-          <li class="active"><a href="U_Login.jsp"><span>User</span></a></li>
-          <li></li>
-        </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide2.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide3.jpg" width="960" height="320" alt="" /> </a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <h2><span class="style3">User <%=(String)application.getAttribute("uname")%>'s Profile...</span></h2>
-          <div class="clr"></div>
-          <p>&nbsp;</p>
-          <table width="533" border="1.5" align="center"  cellpadding="0" cellspacing="0"  >
-            <%@ include file="connect.jsp" %>
-            
-            <%
-						String user=(String )application.getAttribute("uname");
-						
-						String s1,s2,s3,s4,s5,s6,s7;
-						int i=0;
-						try 
-						{
-						   	String query="select * from user where username='"+user+"'"; 
-						   	Statement st=connection.createStatement();
-						   	ResultSet rs=st.executeQuery(query);
-					   		if ( rs.next() )
-					   		{
-								i=rs.getInt(1);
-								s1=rs.getString(4);
-								s2=rs.getString(5);
-								s3=rs.getString(9);
-								s4=rs.getString(6);
-								s5=rs.getString(7);
-								s6=rs.getString(11);
-								s7=rs.getString(9);
-								
-					%>
-            <tr>
-              <td width="226" rowspan="8" ><div class="style7 style26" style="margin:10px 13px 10px 13px;" ><strong><a class="#" id="img1" href="#" >
-                  <input  name="image" type="image" src="images.jsp?value=<%="user"%>&amp;id=<%=i%>" style="width:200px; height:200px;" />
-              </a></strong></div></td>
-            </tr>
-            <tr>
-              <td  width="141" height="37" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style60 style61 style7" style="margin-left:10px;"><strong>E-Mail</strong></div></td>
-              <td  width="158" valign="middle" style="color:#000000;"><div align="left" class="style5 style62 style10 style40" style="margin-left:10px;"><strong><strong>
-                  <%out.println(s1);%>
-              </strong></strong></div></td>
-            </tr>
-            <tr>
-              <td  width="141" height="40" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style60 style61 style7" style="margin-left:10px;"><strong>Mobile</strong></div></td>
-              <td  width="158" valign="middle" ><div align="left" class="style5 style62 style10 style40" style="margin-left:10px;"><strong><strong>
-                  <%out.println(s2);%>
-              </strong></strong></div></td>
-            </tr>
-            <tr>
-              <td height="43" align="left" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style60 style61 style7" style="margin-left:10px;"><strong>Location</strong></div></td>
-              <td align="left" valign="middle"><div align="left" class="style5 style62 style10 style40" style="margin-left:10px;"><strong><strong>
-                  <%out.println(s3);%>
-              </strong></strong></div></td>
-            </tr>
-            <tr>
-              <td  width="141" height="43" align="left" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style60 style61 style7" style="margin-left:10px;"><strong>Date of Birth</strong></div></td>
-              <td  width="158" align="left" valign="middle"><div align="left" class="style5 style62 style10 style40" style="margin-left:10px;"><strong><strong>
-                  <%out.println(s4);%>
-              </strong></strong></div></td>
-            </tr>
-            <tr>
-              <td  width="141" height="47" align="left" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style60 style61 style7" style="margin-left:10px;"><strong>Gender</strong></div></td>
-              <td  width="158" align="left" valign="middle" ><div align="left" class="style5 style62 style10 style40" style="margin-left:10px;"><strong><strong>
-                  <%out.println(s5);%>
-              </strong></strong></div></td>
-            </tr>
-            <tr>
-              <td   width="141" height="44" align="left" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style61 style60 style7" style="margin-left:10px;"><strong>Account Type</strong></div                        ></td>
-              <td  width="158" align="left" valign="middle" style="color: #2c83b0;"><div align="left">
-                  <div align="left" class="style62 style10 style40 style6" style="margin-left:10px;"><strong><strong>
-                    <%out.println(s6);%>
-                  </strong></strong></div></td>
-            </tr>
-			<tr>
-              <td   width="141" height="44" align="left" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="left" class="style15 style42 style61 style60 style7" style="margin-left:10px;"><strong>Status</strong></div                        ></td>
-              <td  width="158" align="left" valign="middle" style="color: #2c83b0;"><div align="left">
-                  <div align="left" class="style40 style10 style62 style4  " style="margin-left:10px;"><strong>
-                    <%out.println(s7);%>
-              </strong></div></td>
-            </tr>
-            <%
-						}
-						connection.close();
-					}
-					catch(Exception e)
-					{
-						out.println(e);
-					}
-					%>
-          </table>
-		  
-		  <p align="right"> <a href="U_Main.jsp"> Back </a> </p>
+    <%@ include file="connect.jsp" %>
+    <%@ page import="java.sql.*" %>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="U_Main.jsp">E-Gov User Portal</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="U_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="U_Profile.jsp">My Profile</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="U_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">My Profile</h2>
+                <a href="U_Main.jsp" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+            </div>
         </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span>Sidebar</span> Menu</h2>
-          <ul class="sb_menu style2">
-            <li><a href="U_Main.jsp">User Home</a></li>
-            <li><a href="U_Login.jsp">LogOut</a></li>
-          </ul>
+    </div>
+
+    <main class="container">
+        <div class="card profile-card p-4">
+            <div class="row">
+                <%
+                    PreparedStatement pstmt = null;
+                    ResultSet rs = null;
+                    try {
+                        // SECURE: Use PreparedStatement to prevent SQL Injection
+                        String query = "SELECT * FROM user WHERE username = ?";
+                        pstmt = connection.prepareStatement(query);
+                        pstmt.setString(1, username);
+                        rs = pstmt.executeQuery();
+
+                        if (rs.next()) {
+                            int id = rs.getInt(1);
+                            String email = rs.getString(4);
+                            String mobile = rs.getString(5);
+                            String dob = rs.getString(6);
+                            String gender = rs.getString(7);
+                            String status = rs.getString(9);
+                            String accountType = rs.getString(11);
+                %>
+                <div class="col-md-4 text-center">
+                    <img src="images.jsp?value=user&id=<%=id%>" class="profile-image mb-3" alt="Profile Picture">
+                    <h3><%= username %></h3>
+                    <p class="text-muted"><%= accountType %></p>
+                    <span class="badge bg-success"><%= status %></span>
+                </div>
+
+                <div class="col-md-8">
+                    <h4 class="mb-4">Account Details</h4>
+                    <ul class="list-group list-group-flush details-list">
+                        <li class="list-group-item">
+                            <i class="bi bi-envelope-fill"></i><strong>E-Mail</strong><span><%= email %></span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-phone-fill"></i><strong>Mobile</strong><span><%= mobile %></span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-calendar-event-fill"></i><strong>Date of Birth</strong><span><%= dob %></span>
+                        </li>
+                        <li class="list-group-item">
+                            <i class="bi bi-gender-ambiguous"></i><strong>Gender</strong><span><%= gender %></span>
+                        </li>
+                    </ul>
+                </div>
+                <%
+                        } else {
+                            out.println("<div class='col-12'><div class='alert alert-warning'>Could not find profile information.</div></div>");
+                        }
+                    } catch (Exception e) {
+                        out.println("<div class='col-12'><div class='alert alert-danger'>An error occurred while fetching profile data.</div></div>");
+                    } finally {
+                        if (rs != null) rs.close();
+                        if (pstmt != null) pstmt.close();
+                        if (connection != null) connection.close();
+                    }
+                %>
+            </div>
         </div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"><a href='http://all-free-download.com/free-website-templates/'></a></div>
-    </div>
-  </div>
-</div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

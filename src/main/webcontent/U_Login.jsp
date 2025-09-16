@@ -1,142 +1,130 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>User Login Page</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-aller.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {font-size: 36px}
-.style2 {
-	font-weight: bold;
-	font-style: italic;
-	color: #000000;
-}
-.style5 {
-	font-size: 16px;
-	color: #00FF00;
-}
-.style7 {
-	color: #FF00FF;
-	font-style: italic;
-	font-weight: bold;
-}
--->
-</style>
-<script language="javascript" type="text/javascript">      <!--Start Reg Validation Jai Siddalinga-->
-function valid()
-{
-var na3=document.s.username.value;
-if(na3=="")
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Login</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
-{
-alert("Please Enter User Name");
-document.s.username.focus();
-return false;
-}
-else
-{
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
 
-}
-var na4=document.s.password.value;
-if(na4=="")
-
-{
-alert("Please Enter Password");
-document.s.password.focus();
-return false;
-}
-}
-</script>
+    <style>
+        :root {
+            --dark-blue: #003973;
+        }
+        body {
+            font-family: 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            
+            /* --- THE FIX: Pushes content down from under the fixed navbar --- */
+            padding-top: 70px; 
+        }
+        main {
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .login-container {
+            flex-grow: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #eef2f3;
+            background: linear-gradient(to right, #eef2f3, #d7e1ec);
+            padding: 2rem 0;
+            width: 100%; /* Ensure the container takes full width */
+        }
+        .login-card {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 450px;
+            width: 100%;
+        }
+        .login-card-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: -60px auto 20px;
+            display: block;
+            border: 4px solid #fff;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 2rem 0;
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1><a href="index.html" class="style1">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity.</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li><a href="A_Login.jsp"><span>Admin</span></a></li>
-          <li class="active"><a href="U_Login.jsp"><span>User</span></a></li>
-          <li></li>
-        </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide2.jpg" width="960" height="320" alt="" /> </a> <a href="#"><img src="images/slide3.jpg" width="960" height="320" alt="" /> </a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <h2 align="center"><span class="style7">USER LOGIN</span></h2>
-          <h2 align="center"><img src="images/Login.png" width="188" height="144" /></h2>
-          <form name="s" action="Authentication.jsp?value=<%="userlogin"%>" method="post"  onSubmit="return valid()"  ons target="_top"> 
-			<P> </P> 
-  <div align="center">
-    <table border="0" width="350" height="138">
-      <tr>
-        <td width="45%" height="25"><div align="left"><font color="#000000"><b><font size="5" face="Courier New, Courier, monospace">User Name:</font></b></font></div></td>
-        <td width="64%" height="25">
-  <input type="text"  name="username" size="15"></td>
-      </tr>
-      <tr>
-        <td width="36%" height="25"><div align="left"><font color="#000000"><b><font size="5" face="Courier New, Courier, monospace">Password:</font></b></font></div></td>
-        <td width="64%" height="25">
-  <input type="password"  name="password" size="15"></td>
-      </tr>
-      <tr>
-        <td width="100%" height="60" colspan="2">
-        <p align="center"><input type="submit"  value="Login" name="B1"><input type="reset" value="Reset" name="B2"></td>
-      </tr>
-    </table>
-    <p><a href="U_Register.jsp">New User? <span class="style8 style5">Register here</span></a></p>
-  </div>
-</form>
-		  
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.jsp">E-Gov Framework</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="A_Login.jsp">Admin</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="U_Login.jsp">User</a></li>
+                </ul>
+            </div>
         </div>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
+    </nav>
+
+    <main class="login-container">
+        <div class="card login-card p-4">
+            <img src="images/Login.png" alt="User Login Icon" class="login-card-img">
+            <div class="card-body text-center">
+                <h2 class="card-title mb-2">User Login</h2>
+                <p class="text-muted mb-4">Welcome back! Please enter your details.</p>
+                
+                <form name="s" action="Authentication.jsp?value=<%="userlogin"%>" method="post">
+                    
+                    <div class="form-floating mb-3">
+                        <input type="text" class="form-control" id="username" name="username" placeholder="User Name" required>
+                        <label for="username"><i class="bi bi-person-fill"></i> User Name</label>
+                    </div>
+                    
+                    <div class="form-floating mb-4">
+                        <input type="password" class="form-control" id="password" name="password" placeholder="Password" required>
+                        <label for="password"><i class="bi bi-shield-lock-fill"></i> Password</label>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary btn-lg" type="submit">Login</button>
+                        <button class="btn btn-outline-secondary" type="reset">Reset</button>
+                    </div>
+                    
+                </form>
+                
+                <div class="mt-4">
+                    <p class="text-muted">New User? <a href="U_Register.jsp">Register here</a></p>
+                </div>
+            </div>
         </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span>Sidebar</span> Menu</h2>
-          <ul class="sb_menu style2">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="A_Login.jsp">Admin</a></li>
-            <li><a href="U_Login.jsp">User</a></li>
-          </ul>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
         </div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"><a href='http://all-free-download.com/free-website-templates/'></a></div>
-    </div>
-  </div>
-</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

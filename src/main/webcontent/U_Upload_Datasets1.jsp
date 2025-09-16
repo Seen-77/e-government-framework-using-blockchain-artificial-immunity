@@ -1,303 +1,169 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<%@ page import="com.oreilly.servlet.MultipartRequest, java.io.*, java.util.*, java.sql.*" %>
+<%@ page import="java.security.MessageDigest, java.math.BigInteger" %>
+<%@ page import="org.apache.poi.hssf.usermodel.HSSFWorkbook, org.apache.poi.poifs.filesystem.POIFSFileSystem" %>
+<%@ page import="org.apache.poi.ss.usermodel.Row, org.apache.poi.ss.usermodel.Sheet" %>
+<%@ include file="connect.jsp" %>
+<%!
+    // Helper method to hash data securely in memory
+    public String getHash(String data) throws java.security.NoSuchAlgorithmException, java.io.UnsupportedEncodingException {
+        MessageDigest md = MessageDigest.getInstance("SHA-256");
+        byte[] digest = md.digest(data.getBytes("UTF-8"));
+        BigInteger num = new BigInteger(1, digest);
+        return String.format("%064x", num);
+    }
+%>
+<%
+    // --- Result variables ---
+    String statusMessage = "";
+    String statusType = "danger";
+    int insertedRowCount = 0;
+
+    try {
+        // Correctly handle the multipart file upload
+        ServletContext context = getServletContext();
+        String dirName = context.getRealPath("uploads/");
+        File uploadDir = new File(dirName);
+        if (!uploadDir.exists()) uploadDir.mkdirs();
+
+        MultipartRequest multi = new MultipartRequest(request, dirName, 20 * 1024 * 1024);
+        String filename = multi.getFilesystemName("fname");
+        
+        // UPDATED: Check for .xls extension
+        if (filename == null || !filename.endsWith(".xls")) {
+            throw new Exception("Invalid file. Please upload an Excel 97-2003 file (.xls format).");
+        }
+
+        File uploadedFile = new File(dirName, filename);
+        FileInputStream input = new FileInputStream(uploadedFile);
+
+        // Set up database transaction
+        connection.setAutoCommit(false);
+
+        // WARNING: This deletes all existing data.
+        Statement stmtDelete = connection.createStatement();
+        stmtDelete.executeUpdate("DELETE FROM datasets");
+
+        // UPDATED: Use HSSFWorkbook for old .xls files
+        POIFSFileSystem fs = new POIFSFileSystem(input);
+        HSSFWorkbook wb = new HSSFWorkbook(fs);
+        Sheet sheet = wb.getSheetAt(0);
+        Row row;
+
+        String sql = "INSERT INTO datasets(urlid, URL, Source_IP, Source_Port, Destination_IP, Destination_Port, Timestamp, Attack_Type, hcode, Gov_Classify_Type, hcode1) VALUES (?,?,?,?,?,?,?,?,?,?,?)";
+        PreparedStatement pstmt = connection.prepareStatement(sql);
+
+        // Loop through rows (skip header row i=0)
+        for (int i = 1; i <= sheet.getLastRowNum(); i++) {
+            row = sheet.getRow(i);
+            if (row == null) continue;
+
+            String urlid = (row.getCell(0) != null) ? row.getCell(0).toString() : "";
+            String URL = (row.getCell(1) != null) ? row.getCell(1).toString() : "";
+            String sourceIP = (row.getCell(2) != null) ? row.getCell(2).toString() : "";
+            String sourcePort = (row.getCell(3) != null) ? row.getCell(3).toString().replace(".0", "") : "";
+            String destIP = (row.getCell(4) != null) ? row.getCell(4).toString() : "";
+            String destPort = (row.getCell(5) != null) ? row.getCell(5).toString().replace(".0", "") : "";
+            String timestamp = (row.getCell(6) != null) ? row.getCell(6).toString() : "";
+            String attackType = (row.getCell(7) != null) ? row.getCell(7).toString() : "";
+            String govClassifyType = (row.getCell(8) != null) ? row.getCell(8).toString() : "";
+
+            // Securely hash data
+            String hcode = getHash(attackType);
+            String hcode1 = getHash(govClassifyType);
+
+            // Set parameters
+            pstmt.setString(1, urlid);
+            pstmt.setString(2, URL);
+            pstmt.setString(3, sourceIP);
+            pstmt.setString(4, sourcePort);
+            pstmt.setString(5, destIP);
+            pstmt.setString(6, destPort);
+            pstmt.setString(7, timestamp);
+            pstmt.setString(8, attackType);
+            pstmt.setString(9, hcode);
+            pstmt.setString(10, govClassifyType);
+            pstmt.setString(11, hcode1);
+            
+            pstmt.addBatch();
+            insertedRowCount++;
+        }
+        
+        pstmt.executeBatch();
+        connection.commit();
+        
+        statusMessage = insertedRowCount + " records were successfully imported.";
+        statusType = "success";
+        
+        input.close();
+        wb.close();
+        uploadedFile.delete();
+
+    } catch (Exception e) {
+        if (connection != null) try { connection.rollback(); } catch (SQLException ex) {}
+        statusMessage = "Upload Failed: " + e.getMessage();
+    } finally {
+        if (connection != null) try { connection.close(); } catch (SQLException ex) {}
+    }
+%>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>User Posts..</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-times.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {
-	font-size: 35px;
-	font-weight: bold;
-}
-.style6 {font-size: 35px}
-.style31 {font-size: 30px}
-.style33 {color: #1e5381; font-size: 30px; }
-.style34 {
-	color: #FF6600;
-	font-size: 30px;
-}
-.style12 {color: #009900}
-.style22 {font-size: 16px; color: #FFFFFF; }
-.style63 {color: #9900FF;
-	font-weight: bold;
-	font-size: 12px;
-}
-.style5 {color: #66CCFF;
-	font-size: 21px;
-	font-weight: bold;
-}
-.style55 {font-size: 14px}
-.style57 {font-size: 15px}
-.style62 {color: #FF00FF}
-.style65 {color: #FF3300}
-.style17 {color: #0000FF}
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dataset Upload Status</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --dark-blue: #003973; --light-gray: #f8f9fa; }
+        body { background-color: var(--light-gray); font-family: 'Roboto', sans-serif; padding-top: 70px; display: flex; flex-direction: column; min-height: 100vh; }
+        main { flex-grow: 1; display: flex; align-items: center; }
+        h1, h2, h3, .navbar-brand { font-family: 'Poppins', sans-serif; }
+        .navbar { background: linear-gradient(90deg, var(--dark-blue), #005f9e); }
+        .status-card { border: none; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .status-icon { font-size: 4rem; }
+        .footer { background-color: #222529; color: #ccc; padding: 50px 0; margin-top: auto; }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1 class="style6"><a href="#">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity
-</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-		  <li><a href="#"></a></li>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li class="active"><a href="UserLogin.jsp"><span>User </span></a></li>
-          <li><a href="ServerLogin.jsp"><span>Admin</span></a></li>
-		  <li><a href="#"></a></li>
-	    </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="360" alt="" /></a> <a href="#"><img src="images/slide2.jpg" width="960" height="360" alt="" /></a> <a href="#"><img src="images/slide3.jpg" width="960" height="360" alt="" /></a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <div class="clr"></div>
-       
-          <div>
-            <div>
-           
-       <h2 class="star" align="left"><span><span class="style6">Datasets Uploaded Details !!! </span><span class="style6"></span> </span></h2>
-          <p class="star" align="center">&nbsp;</p>
-		  
-		  
-		  <%@page import="java.util.*"%>
-<%@ include file="connect.jsp"%>
-<%@page
-	import="java.util.*,java.security.Key,java.util.Random,javax.crypto.Cipher,javax.crypto.spec.SecretKeySpec,org.bouncycastle.util.encoders.Base64"%>
-<%@ page
-	import="java.sql.*,java.util.Random,java.io.PrintStream,java.io.FileOutputStream,java.io.FileInputStream,java.security.DigestInputStream,java.math.BigInteger,java.security.MessageDigest,java.io.BufferedInputStream"%>
-<%@ page
-	import="java.security.Key,java.security.KeyPair,java.security.KeyPairGenerator,javax.crypto.Cipher"%>
-<%@page
-	import="java.util.*,java.text.SimpleDateFormat,java.util.Date,java.io.FileInputStream,java.io.FileOutputStream,java.io.PrintStream"%>
- 
- 
-    <%@ page import ="java.io.FileNotFoundException" %>  
-    <%@ page import ="java.io.IOException" %>  
-    <%@ page import ="java.util.Iterator" %>  
-    <%@ page import ="java.util.ArrayList" %> 
-    <%@ page import="org.apache.poi.xssf.usermodel.*" %>
-    <%@ page import ="org.apache.poi.hssf.usermodel.HSSFCell" %>  
-    <%@ page import ="org.apache.poi.hssf.usermodel.HSSFRow" %>  
-    <%@ page import ="org.apache.poi.hssf.usermodel.HSSFSheet" %>  
-    <%@ page import ="org.apache.poi.hssf.usermodel.HSSFWorkbook" %>  
-    <%@ page import ="org.apache.poi.poifs.filesystem.POIFSFileSystem" %>
-    <%@ page import="org.apache.poi.ss.usermodel.Cell" %>
-    <%@ page import ="org.apache.poi.ss.usermodel.Row"%>
-    <%@ page import="org.apache.poi.ss.usermodel.Sheet" %>
-    <%@ page import="org.apache.poi.ss.usermodel.Workbook" %>
-    <%@ page import ="org.apache.poi.xssf.usermodel.XSSFWorkbook" %>
-    <%@ page import="com.oreilly.servlet.MultipartRequest" %>
-	
-	
- 
-	
-    <%
-    try{
-	
-   	    String fname=request.getParameter("fname");
-	
-        long stime=System.currentTimeMillis();
-		SimpleDateFormat sdfDate = new SimpleDateFormat("dd/MM/yyyy");
-		SimpleDateFormat sdfTime = new SimpleDateFormat("HH:mm:ss");
-		
-		Date now = new Date();				
-		String strDate = sdfDate.format(now);
-		String strTime = sdfTime.format(now);
-		String dt=strDate+" "+strTime;
-						
-						
-		String sql="delete from datasets";
-		Statement stmt = connection.createStatement();
-		stmt.executeUpdate(sql);	
-		
-	   String urlid,URL,Source_IP,Source_Port,Destination_IP,Destination_Port,Timestamp,Attack_Type,Gov_Classify_Type;
-       connection.setAutoCommit(false);
-       PreparedStatement pstm = null ;
-       FileInputStream input = new FileInputStream(getServletContext().getRealPath("/")+"//"+fname);
-	  
-	  
-       POIFSFileSystem fs = new POIFSFileSystem(input); //creating a new poi reference to the given excel file
-       HSSFWorkbook wb = new HSSFWorkbook(fs);
-       HSSFSheet sheet = wb.getSheetAt(0);
-       Row row;
-       Statement st=connection.createStatement();
-       for(int i=1; i<=sheet.getLastRowNum(); i++){  //points to the starting of excel i.e excel first row
-           row = (Row) sheet.getRow(i);  //sheet number
- 
-				 if( row.getCell(0)==null) { urlid = "0";}  //suppose excel cell is empty then its set to 0 the variable
-                  else urlid = row.getCell(0).toString();   //else copies cell data to name variable
-				  
-                  if( row.getCell(1)==null) { URL = "0";}  //suppose excel cell is empty then its set to 0 the variable
-                  else URL= row.getCell(1).toString();   //else copies cell data to name variable
-				  
-				  if( row.getCell(2)==null) { Source_IP = "0";}
-				  else Source_IP = row.getCell(2).toString();
-				  
-				   if( row.getCell(3)==null) { Source_Port = "0";}  
-                  else Source_Port = row.getCell(3).toString();   
-				  
-				  if( row.getCell(4)==null) { Destination_IP = "0";}
-				  else Destination_IP = row.getCell(4).toString();
-				  
-				  if( row.getCell(5)==null) { Destination_Port = "0";}
-				  else Destination_Port = row.getCell(5).toString();
-				  
-				  if( row.getCell(6)==null) { Timestamp = "0";}
-				  else Timestamp = row.getCell(6).toString();
-				  
-				  if( row.getCell(7)==null) { Attack_Type = "0";}
-				  else Attack_Type= row.getCell(7).toString();
-				  
-				   if( row.getCell(8)==null) { Gov_Classify_Type = "0";}
-				  else Gov_Classify_Type= row.getCell(8).toString();
-			
-				 
-				 			  
-				    String filename="filename.txt";
-      				PrintStream p = new PrintStream(new FileOutputStream(filename));
-					p.print(new String(Attack_Type));
-			
-					MessageDigest md = MessageDigest.getInstance("SHA-256");
-					FileInputStream fis11 = new FileInputStream(filename);
-					DigestInputStream dis1 = new DigestInputStream(fis11, md);
-					BufferedInputStream bis1 = new BufferedInputStream(dis1);
-					//Read the bis so SHA1 is auto calculated at dis
-					while (true) {
-						int b1 = bis1.read();
-						if (b1 == -1)
-							break;
-					}
- 
-					BigInteger bi1 = new BigInteger(md.digest());
-					String spl1 = bi1.toString();
-					String h1 = bi1.toString(16);
-					
-					
-					String filename1="filename1.txt";
-      				PrintStream p1 = new PrintStream(new FileOutputStream(filename1));
-					p1.print(new String(Gov_Classify_Type));
-			
-					MessageDigest md1 = MessageDigest.getInstance("SHA-256");
-					FileInputStream fis111 = new FileInputStream(filename1);
-					DigestInputStream dis11 = new DigestInputStream(fis111, md1);
-					BufferedInputStream bis11 = new BufferedInputStream(dis11);
-					//Read the bis so SHA1 is auto calculated at dis
-					while (true) {
-						int b11 = bis11.read();
-						if (b11 == -1)
-							break;
-					}
- 
-					BigInteger bi11 = new BigInteger(md1.digest());
-					String spl11 = bi11.toString();
-					String h11= bi11.toString(16);
-					
-					
-					
-								
-			        String Source_Port1=Source_Port.replace(".0","");	
-					String Destination_Port1=Destination_Port.replace(".0","");	
-
-
-
-			PreparedStatement ps=connection.prepareStatement("insert into datasets(urlid,URL,Source_IP,Source_Port,Destination_IP,Destination_Port,Timestamp,Attack_Type,hcode,Gov_Classify_Type,hcode1) values (?,?,?,?,?,?,?,?,?,?,?)");
-			
-					
-							
-ps.setString(1,urlid);
-ps.setString(2,URL);
-ps.setString(3,Source_IP);
-ps.setString(4,Source_Port1);
-ps.setString(5,Destination_IP);
-ps.setString(6,Destination_Port1);
-ps.setString(7,Timestamp);
-ps.setString(8,Attack_Type);
-ps.setString(9,h1);
-ps.setString(10,Gov_Classify_Type);
-ps.setString(11,h11);
-ps.executeUpdate();
-
-
-
-
-
-			
-				
-       }
-       connection.commit();
-       pstm.close();
-       connection.close();
-       input.close();
- 
-   }catch(Exception e){
-       
-   }
- 
- 
-%>
-		  <h2>Datasets Imported Successfully !!!</h2>
-		<a href="U_Main.jsp">Back</a>  
-         <p>&nbsp;</p>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="U_Main.jsp">E-Gov User Portal</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="U_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="U_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
             </div>
-          </div>
-          <div class="clr"></div>
-          <div align="right"><a href="U_Main.jsp" class="style63">Back</a></div>
         </div>
-        <div class="article">
-          <h2 class="style31">&nbsp;</h2>
+    </nav>
+    <main class="container">
+        <div class="row justify-content-center w-100">
+            <div class="col-md-8 col-lg-6">
+                <div class="card status-card">
+                    <div class="card-body text-center p-4 p-md-5">
+                        <% if ("success".equals(statusType)) { %>
+                            <div class="status-icon text-success mb-3"><i class="bi bi-check-circle-fill"></i></div>
+                            <h2 class="card-title">Upload Successful</h2>
+                        <% } else { %>
+                            <div class="status-icon text-danger mb-3"><i class="bi bi-x-circle-fill"></i></div>
+                            <h2 class="card-title">Upload Failed</h2>
+                        <% } %>
+                        <p class="lead text-muted"><%= statusMessage %></p>
+                        <div class="d-grid gap-2 mt-4">
+                            <a href="U_Upload_Datasets.jsp" class="btn btn-primary">Upload Another File</a>
+                            <a href="U_Main.jsp" class="btn btn-outline-secondary">Back to Dashboard</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
+    </main>
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
         </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span>Sidebar</span> Menu</h2>
-          <div class="clr"></div>
-          <ul class="sb_menu">
-            <li>
-              <p><a href="U_MyPosts.jsp">Home</a></p>
-              <p><a href="index.html">Log Out </a></p>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"></div>
-    </div>
-  </div>
-</div>
-<div align=center></div>
+    </footer>
 </body>
 </html>

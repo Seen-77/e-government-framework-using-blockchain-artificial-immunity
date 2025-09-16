@@ -1,119 +1,135 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<%@ include file="connect.jsp" %>
-
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>U_Find_Attacker_Type_Results_By_Hashcode1</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-quicksand.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {font-size: 24px}
-.style3 {
-	font-size: 24px;
-	color: #FF0000;
-}
-.style10 {color: #FFFF00}
-.style11 {color: #FFFFFF}
-.style12 {color: #FFFF00; font-weight: bold; }
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User | Find Cyber Threat Results</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #003973;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 70px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .page-header {
+            background-color: #ffffff;
+            padding: 2rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: auto;
+        }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1><a href="index.html" class="style1">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity<br />
-        </a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-          <li class="active"><a href="index.html"><span>Home Page</span></a></li>
-        </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="935" height="293" alt="" /> </a> <a href="#"><img src="images/slide2.jpg" width="935" height="293" alt="" /> </a> <a href="#"><img src="images/slide3.jpg" width="935" height="293" alt="" /> </a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <div class="mainbar">
-        <div class="article">
-          <h2 >Find Cyber Threat Type Results By Hashcode1!!!</h2>
-          <div class="clr"></div>
-		  <div class="post_content">
-		  <p>&nbsp;</p>
-           <form name="s"  action="U_Find_Cyber_Threat_Type_Results_By_Hashcode1.jsp" method="post" >
-<table width="423" border="0" align="center"  cellpadding="0" cellspacing="0" >
-  <tr>
-    <td width="217" height="50" valign="middle" bgcolor="#FF0000" style="color: #2c83b0;"><div align="center" class="style10">Select Threat Type </div></td>
-    <td width="206" height="50" valign="middle" style="color:#000000;"><select name="type">
-      <option>---Select---</option>
-	  
- <option>Malware</option>
-<option>Dos</option>
-<option>Worms</option>
-<option>cyber attack</option>
-	  
-    </select>
-    </td>
-  </tr>
-</span><div > 
-<tr>
-<td height="30" colspan="2" id="learn_more" align="center"  style="color:#FFFFFF;"><p>&nbsp;
-  </p>
-  <p>
-    <input type="submit" value="Find Cyber Threat Type Results" style="width:400px; height:25px; background-color:#000000; color:#FFFFFF;"/>
-    <br />
-  </p></td>
-</tr></div>
-		  </table>
-		</form>
-			 
-   		  </div>
-          <div class="clr"></div>
+    <%@ include file="connect.jsp" %>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="U_Main.jsp">E-Gov User Portal</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="U_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="U_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
+            </div>
         </div>
-        <p class="pages"><a href="U_Main.jsp">Back</a></p>
-      </div>
-      <div class="sidebar">
-        <div class="searchform">
-          <form id="formsearch" name="formsearch" method="post" action="#">
-            <span>
-            <input name="editbox_search" class="editbox_search" id="editbox_search" maxlength="80" value="Search our ste:" type="text" />
-            </span>
-            <input name="button_search" src="images/search.gif" class="button_search" type="image" />
-          </form>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">Find Cyber Threat Results</h2>
+                <a href="U_Main.jsp" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to User Dashboard</a>
+            </div>
         </div>
-        <div class="clr"></div>
-        <div class="gadget">
-          <h2 class="star"><span>User</span> Menu</h2>
-          <div class="clr"></div>
-          <ul class="sb_menu">
-            <li><a href="U_Main.jsp">&raquo; Home </a></li>     
-            <li><a href="U_Login.jsp">Log Out </a></li>      
-          </ul>
+    </div>
+
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card">
+                    <div class="card-body p-4">
+                        <h4 class="card-title mb-4">Select a Threat Type</h4>
+                        
+                        <form name="s" action="U_Find_Cyber_Threat_Type_Results_By_Hashcode1.jsp" method="post">
+                            <div class="mb-3">
+                                <label for="threatType" class="form-label">Select a threat type to view the associated results:</label>
+                                <select class="form-select" id="threatType" name="type">
+                                    <option selected disabled>--- Select a Type ---</option>
+                                    <option>Malware</option>
+                                    <option>Dos</option>
+                                    <option>Worms</option>
+                                    <option>cyber attack</option>
+                                </select>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary">Find Results</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <%--
+                    This section checks if the form has been submitted.
+                    If it has, you can place your Java code here to fetch and display the results.
+                --%>
+                <%
+                    String selectedType = request.getParameter("type");
+                    if (selectedType != null && !selectedType.equals("--- Select a Type ---")) {
+                %>
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h4 class="mb-0">Results for: <span class="text-danger"><%= selectedType %></span></h4>
+                    </div>
+                    <div class="card-body">
+                        
+                        <p>This is where you would display the results table for the selected threat type.</p>
+
+                    </div>
+                </div>
+                <%
+                    }
+                %>
+            </div>
         </div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"></div>
-    </div>
-  </div>
-</div>
-<div align=center></div>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

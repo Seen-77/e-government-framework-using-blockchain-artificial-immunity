@@ -1,107 +1,90 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>A_View_All_Gov_Classify_Type_By_Blockchain1</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<link href="css/style.css" rel="stylesheet" type="text/css" />
-<link rel="stylesheet" type="text/css" href="css/coin-slider.css" />
-<script type="text/javascript" src="js/cufon-yui.js"></script>
-<script type="text/javascript" src="js/cufon-times.js"></script>
-<script type="text/javascript" src="js/jquery-1.4.2.min.js"></script>
-<script type="text/javascript" src="js/script.js"></script>
-<script type="text/javascript" src="js/coin-slider.min.js"></script>
-<style type="text/css">
-<!--
-.style1 {
-	font-size: 35px;
-	font-weight: bold;
-}
-.style6 {font-size: 35px}
-.style12 {
-	color: #009900;
-	font-size: 30px;
-}
-.style10 {color: #FF00FF;
-	font-weight: bold;
-}
-.style22 {font-size: 16px; color: #FFFFFF; }
-.style30 {color: #FF00FF}
-.style32 {color: #0000FF;
-	font-size: 14px;
-	font-weight: bold;
-}
-.style39 {color: #9900FF;
-	font-weight: bold;
-	font-size: 14px;
-}
-.style46 {color: #0000FF}
-.style5 {color: #66CCFF;
-	font-size: 21px;
-	font-weight: bold;
-}
-.style54 {color: #009900}
-.style55 {font-size: 14px}
-.style56 {color: #FF0000}
-.style57 {font-size: 15px}
-.style58 {color: #6699FF}
--->
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin | View Gov Classification Types</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --dark-blue: #003973;
+            --primary-color: #0d6efd;
+            --light-gray: #f8f9fa;
+        }
+        body {
+            background-color: var(--light-gray);
+            font-family: 'Roboto', sans-serif;
+            padding-top: 70px;
+            
+            /* --- FIX: ADD THESE 3 LINES --- */
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        main {
+            /* This tells the main content to grow and fill empty space */
+            flex-grow: 1;
+        }
+        h1, h2, h3, .navbar-brand {
+            font-family: 'Poppins', sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(90deg, var(--dark-blue), #005f9e);
+        }
+        .page-header {
+            background-color: #ffffff;
+            padding: 2rem 0;
+            margin-bottom: 2.5rem;
+            border-bottom: 1px solid #dee2e6;
+        }
+        .footer {
+            background-color: #222529;
+            color: #ccc;
+            padding: 50px 0;
+            margin-top: auto; /* This line is correct */
+        }
+    </style>
 </head>
 <body>
-<div class="main">
-  <div class="header">
-    <div class="header_resize">
-      <div class="logo">
-        <h1 class="style6"><a href="#">A Secure and Privacy-Preserving E-Government Framework Using Blockchain and Artificial Immunity
-</a></h1>
-      </div>
-      <div class="menu_nav">
-        <ul>
-		  <li><a href="#"></a></li>
-          <li><a href="index.html"><span>Home Page</span></a></li>
-          <li><a href="UserLogin.jsp"><span>User </span></a></li>
-          <li class="active"><a href="ServerLogin.jsp"><span>Admin</span></a></li>
-		   <li><a href="#"></a></li>
-        </ul>
-      </div>
-      <div class="clr"></div>
-      <div class="slider">
-        <div id="coin-slider"> <a href="#"><img src="images/slide1.jpg" width="960" height="360" alt="" /></a> <a href="#"><img src="images/slide2.jpg" width="960" height="360" alt="" /></a> <a href="#"><img src="images/slide3.jpg" width="960" height="360" alt="" /></a> </div>
-        <div class="clr"></div>
-      </div>
-      <div class="clr"></div>
-    </div>
-  </div>
-  <div class="content">
-    <div class="content_resize">
-      <h2><span class="style31 style46 style12">View All Gov Classify Type By Blockchain !!! </span></h2>
-      <br />
-      <iframe width="940" height="700" src="A_View_All_Gov_Classify_Type_By_Blockchain1.jsp"></iframe>
-      <div class="mainbar">
-        <div class="article">
-          
-          <p>&nbsp;</p>
-         
-           
-              
-			<p>&nbsp;</p>
-              <p align="right"><a href="index.html" class="style10"></a><a href="A_Main.jsp" class="style39">Back</a></p>
-            </form>
-         
-          <div class="clr"></div>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="A_Main.jsp">E-Gov Admin Panel</a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="A_Main.jsp">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-outline-light" href="A_Login.jsp"><i class="bi bi-box-arrow-right"></i> Logout</a></li>
+                </ul>
+            </div>
         </div>
-     
-      </div>
-      <div class="clr"></div>
+    </nav>
+
+    <div class="page-header">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <h2 class="mb-0">View Government Classification Types by Blockchain</h2>
+                <a href="A_Main.jsp" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+            </div>
+        </div>
     </div>
-  </div>
-  <div class="fbg"></div>
-  <div class="footer">
-    <div class="footer_resize">
-      <div style="clear:both;"></div>
-    </div>
-  </div>
-</div>
-<div align=center></div>
+
+    <main class="container">
+        <%@ include file="A_View_All_Gov_Classify_Type_By_Blockchain1.jsp" %>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center">
+             <p>&copy; 2025 E-Government Framework Project. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>
